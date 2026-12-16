@@ -1,0 +1,17 @@
+{
+  "projectId": "73732125",
+  "functions": {
+    "auth-check": {
+      "hasChanged": false,
+      "hash": "4bd2b66feff58fa4a8262f17f432fbe86c9345e58d741f42d97367e1170410a6"
+    },
+    "send-enquiry-email": {
+      "hasChanged": false,
+      "hash": "15478450677e03f043284c225ef1a26e241ec513f76098974e058c53e039a690"
+    },
+    "send-test-email": {
+      "hasChanged": false,
+      "hash": "2ac6d6252a2afedef873a45c065400a3bc814b8f7e2fc61d45b9d79bee580d50"
+    }
+  }
+}

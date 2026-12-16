@@ -1,0 +1,13 @@
+# Supabase Edge Functions configuration
+# Each function needs a [functions.<slug>] table with verify_jwt set.
+# - send-enquiry-email: public (anonymous visitors submit enquiries), JWT not required.
+# - send-test-email / auth-check: called by signed-in admins, JWT required.
+
+[functions.send-enquiry-email]
+verify_jwt = false
+
+[functions.send-test-email]
+verify_jwt = true
+
+[functions.auth-check]
+verify_jwt = true
