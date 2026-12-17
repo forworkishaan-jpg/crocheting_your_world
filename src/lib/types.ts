@@ -93,8 +93,9 @@ export const AVAILABILITY_LABELS: Record<AvailabilityStatus, string> = {
 
 export function formatPrice(price: number | null, showPrice: boolean): string {
   if (!showPrice || price === null) return 'Price on Request';
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
+    maximumFractionDigits: price % 1 === 0 ? 0 : 2,
   }).format(price);
 }

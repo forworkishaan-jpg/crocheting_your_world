@@ -86,7 +86,9 @@ export function PublicFooter() {
               {settings.phone && (
                 <li className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-stone-400" aria-hidden />
-                  <span>{settings.phone}</span>
+                  <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="transition hover:text-teal-800">
+                    {settings.phone}
+                  </a>
                 </li>
               )}
               {settings.address && (

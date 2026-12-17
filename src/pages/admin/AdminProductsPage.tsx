@@ -495,7 +495,7 @@ export function AdminProductsPage() {
             </Select>
             <Input
               id="product-price"
-              label="Price (USD)"
+              label="Price (INR ₹)"
               type="number"
               step="0.01"
               min="0"

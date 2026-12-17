@@ -99,7 +99,9 @@ export function ContactPage() {
                   </span>
                   <div>
                     <p className="text-sm font-medium text-stone-900">Phone</p>
-                    <p className="text-sm text-stone-500">{settings.phone}</p>
+                    <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="text-sm text-stone-500 transition hover:text-teal-800">
+                      {settings.phone}
+                    </a>
                   </div>
                 </li>
               )}
