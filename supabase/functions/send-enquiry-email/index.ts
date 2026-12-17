@@ -23,6 +23,7 @@ function escapeHtml(value: string): string {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+\d][\d\s\-()]{4,19}$/;
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
@@ -69,9 +70,14 @@ Deno.serve(async (req: Request) => {
 
     const errors: Record<string, string> = {};
     if (!name || name.length > 120) errors.customer_name = "Please enter your name.";
-    if (!email || !EMAIL_RE.test(email)) errors.customer_email = "Please enter a valid email address.";
+    // phone-only enquiries: email optional, phone REQUIRED
+    if (!phone || !PHONE_RE.test(phone)) {
+      errors.customer_phone = "Please enter a valid phone number.";
+    } else if (phone.length > 40) {
+      errors.customer_phone = "Phone number is too long.";
+    }
+    if (email && !EMAIL_RE.test(email)) errors.customer_email = "Please enter a valid email address.";
     if (!message || message.length > 5000) errors.message = "Please enter a message.";
-    if (phone.length > 40) errors.customer_phone = "Phone number is too long.";
     if (quantityRaw !== null && (!Number.isFinite(quantityRaw) || quantityRaw < 1 || quantityRaw > 100000)) {
       errors.quantity = "Quantity must be a positive number.";
     }
@@ -100,8 +106,8 @@ Deno.serve(async (req: Request) => {
       .insert({
         product_id: product?.id ?? null,
         customer_name: name,
-        customer_email: email,
-        customer_phone: phone || null,
+        customer_email: email || null,
+        customer_phone: phone,
         quantity: quantityRaw,
         message,
         status: "new",
@@ -149,8 +155,8 @@ Deno.serve(async (req: Request) => {
       ${productLine}
       ${productLink}
       <tr><td style="padding:6px 12px;color:#6b7280;">Customer</td><td style="padding:6px 12px;font-weight:600;">${escapeHtml(name)}</td></tr>
-      <tr><td style="padding:6px 12px;color:#6b7280;">Email</td><td style="padding:6px 12px;"><a href="mailto:${escapeHtml(email)}" style="color:#0f766e;">${escapeHtml(email)}</a></td></tr>
-      ${phone ? `<tr><td style="padding:6px 12px;color:#6b7280;">Phone</td><td style="padding:6px 12px;">${escapeHtml(phone)}</td></tr>` : ""}
+      <tr><td style="padding:6px 12px;color:#6b7280;">Phone (call this customer)</td><td style="padding:6px 12px;font-weight:600;"><a href="tel:${escapeHtml(phone)}" style="color:#0f766e;">${escapeHtml(phone)}</a></td></tr>
+      ${email ? `<tr><td style="padding:6px 12px;color:#6b7280;">Email</td><td style="padding:6px 12px;"><a href="mailto:${escapeHtml(email)}" style="color:#0f766e;">${escapeHtml(email)}</a></td></tr>` : ""}
       ${quantityRaw ? `<tr><td style="padding:6px 12px;color:#6b7280;">Quantity</td><td style="padding:6px 12px;">${escapeHtml(String(quantityRaw))}</td></tr>` : ""}
       <tr><td style="padding:6px 12px;color:#6b7280;">Date</td><td style="padding:6px 12px;">${new Date(enquiry.created_at).toUTCString()}</td></tr>
     </table>
@@ -192,7 +198,6 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         from,
         to: ownerEmail,
-        reply_to: email,
         subject: `New Product Enquiry${product ? ` - ${product.name}` : ""}`,
         html,
       }),

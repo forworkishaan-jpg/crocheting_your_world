@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Send, Loader2 } from 'lucide-react';
+import { CheckCircle2, Send, Loader2, Phone } from 'lucide-react';
 import { FieldWrap, Input, Textarea } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 
@@ -11,19 +11,17 @@ interface EnquiryFormProps {
 
 interface FieldErrors {
   customer_name?: string;
-  customer_email?: string;
   customer_phone?: string;
   quantity?: string;
   message?: string;
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+\d][\d\s\-()]{4,19}$/;
 
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-enquiry-email`;
 
 export function EnquiryForm({ product, initialMessage, onSuccess }: EnquiryFormProps) {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [quantity, setQuantity] = useState('');
   const [message, setMessage] = useState(initialMessage);
@@ -43,9 +41,8 @@ export function EnquiryForm({ product, initialMessage, onSuccess }: EnquiryFormP
     const errs: FieldErrors = {};
     if (!name.trim()) errs.customer_name = 'Please enter your name.';
     else if (name.trim().length > 120) errs.customer_name = 'Name is too long.';
-    if (!email.trim()) errs.customer_email = 'Please enter your email address.';
-    else if (!EMAIL_RE.test(email.trim())) errs.customer_email = 'Please enter a valid email address.';
-    if (phone.trim() && phone.trim().length > 40) errs.customer_phone = 'Phone number is too long.';
+    if (!phone.trim()) errs.customer_phone = 'Please enter your phone number.';
+    else if (!PHONE_RE.test(phone.trim())) errs.customer_phone = 'Please enter a valid phone number.';
     if (quantity.trim()) {
       const q = Number(quantity);
       if (!Number.isFinite(q) || q < 1) errs.quantity = 'Quantity must be a positive number.';
@@ -74,8 +71,7 @@ export function EnquiryForm({ product, initialMessage, onSuccess }: EnquiryFormP
         },
         body: JSON.stringify({
           customer_name: name.trim(),
-          customer_email: email.trim(),
-          customer_phone: phone.trim() || null,
+          customer_phone: phone.trim(),
           quantity: quantity.trim() ? Number(quantity) : null,
           message: message.trim(),
           product_id: product.id,
@@ -147,37 +143,28 @@ export function EnquiryForm({ product, initialMessage, onSuccess }: EnquiryFormP
           error={errors.customer_name}
         />
         <Input
-          id="enquiry-email"
-          label="Email Address"
-          type="email"
-          required
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={errors.customer_email}
-        />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Input
           id="enquiry-phone"
-          label="Phone (optional)"
+          label="Phone Number"
           type="tel"
+          required
           autoComplete="tel"
+          placeholder="+91 98765 43210"
+          icon={Phone}
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           error={errors.customer_phone}
         />
-        <Input
-          id="enquiry-quantity"
-          label="Quantity (optional)"
-          type="number"
-          min={1}
-          value={quantity}
-          onChange={(e) => setQuantity(e.target.value)}
-          error={errors.quantity}
-        />
       </div>
+
+      <Input
+        id="enquiry-quantity"
+        label="Quantity (optional)"
+        type="number"
+        min={1}
+        value={quantity}
+        onChange={(e) => setQuantity(e.target.value)}
+        error={errors.quantity}
+      />
 
       <FieldWrap label="Message" htmlFor="enquiry-message" error={errors.message} required>
         <textarea
@@ -224,7 +211,7 @@ export function EnquiryForm({ product, initialMessage, onSuccess }: EnquiryFormP
         )}
       </Button>
       <p className="text-center text-xs text-stone-400">
-        We usually reply within 1–2 business days.
+        We will call you back on your phone number, usually within 1–2 business days.
       </p>
     </form>
   );

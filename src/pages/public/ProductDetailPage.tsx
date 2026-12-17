@@ -46,7 +46,7 @@ I am interested in the following product:
 Product: ${product.name}
 Product Code: ${product.sku || 'N/A'}
 
-Please share more details about this product, including its availability and pricing.
+Please share more details about this product, including its availability and pricing. You can reach me on my phone number below.
 
 Thank you.`;
   }, [product]);
