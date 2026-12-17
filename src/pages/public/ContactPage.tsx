@@ -169,16 +169,14 @@ export function ContactPage() {
                       error={errors.email}
                     />
                   </div>
-                  <FieldWrap label="Message" htmlFor="contact-message" error={errors.message} required>
-                    <Textarea
-                      id="contact-message"
-                      label="Message"
-                      rows={6}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      error={errors.message}
-                    />
-                  </FieldWrap>
+                  <Textarea
+                    id="contact-message"
+                    label="Message"
+                    rows={6}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    error={errors.message}
+                  />
                   <div className="hidden" aria-hidden>
                     <label htmlFor="contact-website">Website</label>
                     <input
