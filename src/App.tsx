@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { AdminAuthProvider } from '@/context/AdminAuthContext';
 import { PublicHeader } from '@/components/public/PublicHeader';
 import { PublicFooter } from '@/components/public/PublicFooter';
@@ -17,13 +17,16 @@ import { AdminEnquiriesPage } from '@/pages/admin/AdminEnquiriesPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 
 function PublicLayout() {
+  const { pathname } = useLocation();
+  const isContactPage = pathname.replace(/\/+$/, '') === '/contact';
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <PublicHeader />
       <main className="flex-1">
         <Outlet />
       </main>
-      <PublicFooter />
+      <PublicFooter emailOnly={isContactPage} />
     </div>
   );
 }
