@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import { usePageTitle, usePageMeta } from '@/hooks/usePageMeta';
 import { Input, Textarea, FieldWrap } from '@/components/ui/Field';
@@ -92,6 +92,30 @@ export function ContactPage() {
                   </div>
                 </li>
               )}
+              {settings.phone && (
+                <li className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                    <Phone className="h-4.5 w-4.5" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-stone-900">Phone</p>
+                    <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="text-sm text-stone-500 transition hover:text-teal-800">
+                      {settings.phone}
+                    </a>
+                  </div>
+                </li>
+              )}
+              {settings.address && (
+                <li className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                    <MapPin className="h-4.5 w-4.5" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-stone-900">Studio</p>
+                    <p className="text-sm text-stone-500">{settings.address}</p>
+                  </div>
+                </li>
+              )}
               <li className="flex items-start gap-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
                   <Clock className="h-4.5 w-4.5" aria-hidden />
@@ -102,7 +126,7 @@ export function ContactPage() {
                 </div>
               </li>
             </ul>
-            {!settings.contact_email && (
+            {!settings.contact_email && !settings.phone && !settings.address && (
               <p className="mt-6 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-4 text-sm text-stone-500">
                 Contact details are being updated. Please use the message form in the meantime.
               </p>

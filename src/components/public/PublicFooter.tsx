@@ -19,7 +19,7 @@ const socialLabels: Record<keyof SocialLinks, string> = {
   tiktok: 'TikTok',
 };
 
-export function PublicFooter({ emailOnly = false }: { emailOnly?: boolean }) {
+export function PublicFooter() {
   const { settings } = useSettings();
   const socialEntries = Object.entries(settings.social_links ?? {}).filter(
     ([, url]) => typeof url === 'string' && url.trim() !== '',
@@ -83,7 +83,7 @@ export function PublicFooter({ emailOnly = false }: { emailOnly?: boolean }) {
                   </a>
                 </li>
               )}
-              {!emailOnly && settings.phone && (
+              {settings.phone && (
                 <li className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-stone-400" aria-hidden />
                   <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="transition hover:text-teal-800">
@@ -91,13 +91,13 @@ export function PublicFooter({ emailOnly = false }: { emailOnly?: boolean }) {
                   </a>
                 </li>
               )}
-              {!emailOnly && settings.address && (
+              {settings.address && (
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" aria-hidden />
                   <span>{settings.address}</span>
                 </li>
               )}
-              {!settings.contact_email && (emailOnly || (!settings.phone && !settings.address)) && (
+              {!settings.contact_email && !settings.phone && !settings.address && (
                 <li className="text-stone-400">Contact details coming soon.</li>
               )}
             </ul>
