@@ -13,14 +13,13 @@ export function useRevealOnScroll<T extends HTMLElement = HTMLDivElement>() {
     const root = ref.current;
     if (!root) return;
 
-    const targets = [
-      ...(root.classList.contains('reveal') ? [root] : []),
-      ...Array.from(root.querySelectorAll<HTMLElement>('.reveal')),
+    const collectTargets = (node: Element): HTMLElement[] => [
+      ...(node.classList.contains('reveal') ? [node as HTMLElement] : []),
+      ...Array.from(node.querySelectorAll<HTMLElement>('.reveal')),
     ];
-    if (targets.length === 0) return;
 
     if (typeof IntersectionObserver === 'undefined') {
-      targets.forEach((el) => el.classList.add('is-visible'));
+      collectTargets(root).forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
@@ -36,8 +35,29 @@ export function useRevealOnScroll<T extends HTMLElement = HTMLDivElement>() {
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
     );
 
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const observeNew = (node: Element) => {
+      collectTargets(node).forEach((el) => {
+        if (!el.classList.contains('is-visible')) observer.observe(el);
+      });
+    };
+
+    observeNew(root);
+
+    // Content that renders after async data loads (e.g. product grids replacing
+    // a skeleton) is added after mount and must also be observed.
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof Element) observeNew(node);
+        });
+      });
+    });
+    mutationObserver.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return ref;
