@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import CursorWave from '@/components/ui/CursorWave';
+
+// Module-level constants keep stable references so the canvas effect does not restart on re-render.
+const WAVE_COLORS = ['#B8C5A6', '#DCEEE9', '#E8CBBE', '#D9A6A0', '#C7A88B'];
+const WAVE_SHAPES: Array<'circle' | 'square' | 'triangle'> = ['circle', 'circle', 'square', 'triangle'];
 
 const HERO_IMAGE =
   'https://images.pexels.com/photos/30076574/pexels-photo-30076574.jpeg?auto=compress&cs=tinysrgb&w=1260&h=1500&dpr=2';
@@ -11,6 +16,23 @@ export function HeroSection() {
       <div className="pointer-events-none absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-pine-100/50 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-cream-300/60 blur-3xl" aria-hidden />
 
+      <CursorWave
+        height="auto"
+        theme="light"
+        colors={WAVE_COLORS}
+        shapes={WAVE_SHAPES}
+        cellSize={46}
+        influenceRadiusVmin={28}
+        attackTime={0.28}
+        releaseTime={0.85}
+        idleScale={0.07}
+        minPeakScale={0.7}
+        maxPeakScale={1.5}
+        rotation={12}
+        roundness={0.55}
+        opacity={0.34}
+        dpr={1.5}
+      >
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-28 lg:pt-24">
         <div className="lg:col-span-7">
           <p
@@ -69,6 +91,7 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+      </CursorWave>
 
       {/* gentle marquee divider */}
       <div className="relative border-y border-stone-200/80 bg-cream-100/70 py-3.5" aria-hidden>
