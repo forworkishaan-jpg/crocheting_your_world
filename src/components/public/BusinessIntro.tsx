@@ -35,7 +35,7 @@ export function BusinessIntro() {
             Every piece begins with a single stitch
           </h2>
           <p className="mt-5 text-base leading-relaxed text-stone-600">
-            Crochetting Your World is a small studio built on a simple love of making. Each blanket,
+            Crocheting Your World is a small studio built on a simple love of making. Each blanket,
             amigurumi friend and wearable piece is crocheted by hand — no machines, no shortcuts —
             using premium yarns chosen to last and soften with age.
           </p>

@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase';
 const SETTINGS_ID = 1;
 
 export const DEFAULT_SETTINGS = {
-  business_name: 'Crochetting Your World',
+  business_name: 'Crocheting Your World',
   logo_path: null,
   business_description:
     'Hand-crocheted treasures made one stitch at a time — amigurumi, blankets, wearables and home decor, crafted with love and premium yarn.',

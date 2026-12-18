@@ -1,4 +1,4 @@
-# Crochetting Your World — Product Catalog & Enquiry Platform
+# Crocheting Your World — Product Catalog & Enquiry Platform
 
 A premium product catalog website where visitors browse hand-crocheted items and send
 enquiries (no cart, no checkout). The owner manages everything — products, categories,

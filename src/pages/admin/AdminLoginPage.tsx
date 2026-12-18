@@ -35,7 +35,7 @@ export function AdminLoginPage() {
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-800 text-white">
             <ShoppingBag className="h-6 w-6" strokeWidth={1.6} aria-hidden />
           </span>
-          <h1 className="mt-4 font-serif text-2xl text-stone-900">Crochetting Your World</h1>
+          <h1 className="mt-4 font-serif text-2xl text-stone-900">Crocheting Your World</h1>
           <p className="mt-1 text-sm text-stone-500">Owner dashboard sign in</p>
         </div>
 

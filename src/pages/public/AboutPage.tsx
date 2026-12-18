@@ -24,7 +24,7 @@ const values = [
 export function AboutPage() {
   const { settings } = useSettings();
   usePageTitle('About');
-  usePageMeta('Learn the story behind Crochetting Your World — a small studio making hand-crocheted amigurumi, blankets, wearables and home decor.');
+  usePageMeta('Learn the story behind Crocheting Your World — a small studio making hand-crocheted amigurumi, blankets, wearables and home decor.');
 
   return (
     <>
@@ -44,7 +44,7 @@ export function AboutPage() {
         <div className="space-y-6 text-base leading-relaxed text-stone-600">
           <p className="text-lg leading-relaxed text-stone-700">
             {settings.business_description ||
-              'Crochetting Your World is a small studio making hand-crocheted treasures — amigurumi, blankets, wearables and home decor, crafted one stitch at a time.'}
+              'Crocheting Your World is a small studio making hand-crocheted treasures — amigurumi, blankets, wearables and home decor, crafted one stitch at a time.'}
           </p>
           {settings.about_content
             ? settings.about_content.split('\n\n').map((paragraph, i) => (

@@ -8,7 +8,7 @@ import { whatsappUrl } from '@/lib/whatsapp';
 export function ContactPage() {
   const { settings } = useSettings();
   usePageTitle('Contact');
-  usePageMeta('Get in touch with Crochetting Your World. Ask about custom orders, availability or anything handmade.');
+  usePageMeta('Get in touch with Crocheting Your World. Ask about custom orders, availability or anything handmade.');
 
   const [copied, setCopied] = useState(false);
 
@@ -112,14 +112,14 @@ export function ContactPage() {
               {settings.contact_email ? (
                 <>
                   <a
-                    href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crochetting Your World website')}`}
+                    href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crocheting Your World website')}`}
                     className="mt-6 break-all rounded-xl bg-stone-50 px-5 py-3 font-serif text-lg text-teal-800 transition hover:bg-teal-50"
                   >
                     {settings.contact_email}
                   </a>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <a
-                      href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crochetting Your World website')}`}
+                      href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crocheting Your World website')}`}
                       className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
                     >
                       <Mail className="h-4 w-4" aria-hidden />

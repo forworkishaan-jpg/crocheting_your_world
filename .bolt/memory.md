@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- Product catalog and enquiry platform for **"Crochetting Your World"** — visitors browse anonymously, view product details/images, and submit product enquiries; no checkout. General queries go via the Contact page.
+- Product catalog and enquiry platform for **"Crocheting Your World"** — visitors browse anonymously, view product details/images, and submit product enquiries; no checkout. General queries go via the Contact page.
 - Business owner manages products, categories, images, enquiries, and site settings via secure `/admin` dashboard.
 - Product enquiries are **phone-based**: customer submits name + required phone number (no email); owner follows up by phone. General/contact queries remain email-based, sent to crochetingyourworld@gmail.com.
 - Enquiries emailed to owner (Resend) and persisted in DB — email is delivery layer, not sole record.

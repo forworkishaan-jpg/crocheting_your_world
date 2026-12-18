@@ -1,5 +1,5 @@
 /*
-# Seed demo categories and clearly-marked demo products for "Crochetting Your World"
+# Seed demo categories and clearly-marked demo products for "Crocheting Your World"
 
 1. Purpose
    Inserts a small, clearly identified set of DEMO crochet categories and products

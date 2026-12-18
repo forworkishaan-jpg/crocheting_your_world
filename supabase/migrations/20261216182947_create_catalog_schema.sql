@@ -2,7 +2,7 @@
 # Create catalog schema (categories, products, product_images, enquiries, admin_users, site_settings)
 
 1. Purpose
-   This migration creates the complete relational schema for the "Crochetting Your World"
+   This migration creates the complete relational schema for the "Crocheting Your World"
    product-catalog and enquiry website: product categories, products, product image
    metadata, customer enquiries, administrator whitelist, and editable site settings.
 
@@ -132,7 +132,7 @@ CREATE TABLE IF NOT EXISTS public.admin_users (
 
 CREATE TABLE IF NOT EXISTS public.site_settings (
   id integer PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  business_name text NOT NULL DEFAULT 'Crochetting Your World',
+  business_name text NOT NULL DEFAULT 'Crocheting Your World',
   logo_path text,
   business_description text,
   contact_email text,

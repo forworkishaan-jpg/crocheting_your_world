@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 export function usePageTitle(title: string | null) {
   useEffect(() => {
-    const base = 'Crochetting Your World';
+    const base = 'Crocheting Your World';
     document.title = title ? `${title} | ${base}` : base;
   }, [title]);
 }
