@@ -25,7 +25,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       if (!currentSession?.user) {
         return false;
       }
-      const { data, error } = await supabase
+      const { data, error } = await supabase!
         .from('admin_users')
         .select('user_id')
         .eq('user_id', currentSession.user.id)
@@ -38,7 +38,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
         setLoading(false);
         return;
       }
-      const { data } = await supabase.auth.getSession();
+      const { data } = await supabase!.auth.getSession();
       const current = data.session ?? null;
       if (cancelled) return;
       setSession(current);
@@ -48,7 +48,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     }
 
-    supabase.auth.onAuthStateChange((_event, newSession) => {
+    supabase!.auth.onAuthStateChange((_event, newSession) => {
       (async () => {
         setSession(newSession);
         const admin = await checkAdmin(newSession);
@@ -84,7 +84,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
+    if (supabaseConfigured) await supabase!.auth.signOut();
   }, []);
 
   const value = useMemo(

@@ -136,6 +136,10 @@ export function useRelatedProducts(product: Product | null) {
         setRelated([]);
         return;
       }
+      if (!supabaseConfigured) {
+        setRelated([]);
+        return;
+      }
       let query = supabase
         .from('products')
         .select(PRODUCT_SELECT)
@@ -149,11 +153,11 @@ export function useRelatedProducts(product: Product | null) {
         query = query.eq('is_featured', true);
       }
 
-      const { data } = await query;
+      const { data } = await query!;
       if (!cancelled) {
         let mapped = (data ?? []).map(mapProduct);
         if (mapped.length < 2 && product.category_id) {
-          const { data: fallback } = await supabase
+          const { data: fallback } = await supabase!
             .from('products')
             .select(PRODUCT_SELECT)
             .eq('status', 'active')
@@ -180,6 +184,11 @@ export function useCategories() {
   useEffect(() => {
     let cancelled = false;
     async function load() {
+      if (!supabaseConfigured) {
+        setCategories([]);
+        setLoading(false);
+        return;
+      }
       const { data } = await supabase
         .from('categories')
         .select('*')
