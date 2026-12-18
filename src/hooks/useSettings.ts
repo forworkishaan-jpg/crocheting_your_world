@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseConfigured } from '@/lib/supabase';
 
 const SETTINGS_ID = 1;
 
@@ -32,6 +32,10 @@ export function useSettings() {
       return;
     }
     setLoading(true);
+    if (!supabaseConfigured) {
+      setLoading(false);
+      return;
+    }
     const { data, error } = await supabase
       .from('site_settings')
       .select('*')

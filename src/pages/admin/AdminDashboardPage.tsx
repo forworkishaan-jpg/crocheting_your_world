@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Package, FolderOpen, Inbox, MailCheck, ArrowRight, Clock3 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { usePageTitle } from '@/hooks/usePageMeta';
 import type { Product, Enquiry } from '@/lib/types';
@@ -41,6 +41,13 @@ export function AdminDashboardPage() {
 
     async function load() {
       setLoading(true);
+      if (!supabaseConfigured) {
+        setStats({ totalProducts: 0, draftProducts: 0, activeProducts: 0, totalEnquiries: 0, newEnquiries: 0 });
+        setRecentEnquiries([]);
+        setRecentProducts([]);
+        setLoading(false);
+        return;
+      }
       const [productsRes, draftsRes, activeRes, enquiriesRes, newRes, recentEnqRes, recentProdRes] =
         await Promise.all([
           supabase.from('products').select('id', { count: 'exact', head: true }),

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseConfigured } from '@/lib/supabase';
 import type { Product, Category } from '@/lib/types';
 
 const PRODUCT_SELECT = `
@@ -34,6 +34,14 @@ export function useProducts(options: { featuredOnly?: boolean; pageSize?: number
   const fetchPage = async (pageNum: number, append: boolean) => {
     setLoading(true);
     setError(null);
+
+    if (!supabaseConfigured) {
+      setProducts([]);
+      setHasMore(false);
+      setLoading(false);
+      setInitialLoaded(true);
+      return;
+    }
 
     let query = supabase
       .from('products')
@@ -89,6 +97,11 @@ export function useProductBySlug(slug: string | undefined) {
       }
       setLoading(true);
       setNotFound(false);
+      if (!supabaseConfigured) {
+        setNotFound(true);
+        setLoading(false);
+        return;
+      }
       const { data, error } = await supabase
         .from('products')
         .select(PRODUCT_SELECT)

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseConfigured } from '@/lib/supabase';
 import type { Session } from '@supabase/supabase-js';
 
 interface AdminAuthContextValue {
@@ -34,6 +34,10 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     }
 
     async function init() {
+      if (!supabaseConfigured) {
+        setLoading(false);
+        return;
+      }
       const { data } = await supabase.auth.getSession();
       const current = data.session ?? null;
       if (cancelled) return;
@@ -62,6 +66,9 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
+    if (!supabaseConfigured) {
+      return { error: 'Database connection is not configured.' };
+    }
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       return {
