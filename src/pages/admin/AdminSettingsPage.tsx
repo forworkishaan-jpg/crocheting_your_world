@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Building2, Mail, Phone, MapPin, UploadCloud, Loader2, Send } from 'lucide-react';
-import { supabase, publicImageUrl, SITE_URL } from '@/lib/supabase';
+import { Building2, Mail, Phone, MapPin, UploadCloud, Loader2 } from 'lucide-react';
+import { supabase, publicImageUrl } from '@/lib/supabase';
 import { useSettings, DEFAULT_SETTINGS } from '@/hooks/useSettings';
 import { usePageTitle } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/Button';
@@ -37,8 +37,6 @@ export function AdminSettingsPage() {
   const [logoPath, setLogoPath] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [logoBusy, setLogoBusy] = useState(false);
-  const [testEmail, setTestEmail] = useState('');
-  const [testing, setTesting] = useState(false);
   const logoInputRef = useRef<HTMLInputElement>(null);
   const initialized = useRef(false);
 
@@ -124,49 +122,6 @@ export function AdminSettingsPage() {
       setLogoBusy(false);
     }
   };
-
-  const sendTestEmail = async () => {
-    const to = testEmail.trim() || form.contact_email.trim();
-    if (!to || !EMAIL_RE.test(to)) {
-      push('error', 'Enter a valid email address for the test.');
-      return;
-    }
-    setTesting(true);
-    try {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const token = sessionData.session?.access_token;
-      if (!token) {
-        push('error', 'Your session expired. Please sign in again.');
-        return;
-      }
-      const response = await fetch(`${SITE_URL.replace(/\/$/, '')}`.startsWith('http')
-        ? `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-test-email`
-        : `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-test-email`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          to,
-          subject: 'Email Configuration Test - Crochetting Your World',
-          html: '<h2>It works!</h2><p>This test email confirms your enquiry notifications can reach this inbox.</p>',
-        }),
-      });
-      const body = await response.json().catch(() => null);
-      if (response.ok && body?.ok) {
-        push('success', `Test email sent to ${to}. Check the inbox (and spam folder).`);
-      } else {
-        push('error', body?.error ?? 'The test email could not be sent.');
-      }
-    } catch {
-      push('error', 'Network problem. Please try again.');
-    } finally {
-      setTesting(false);
-    }
-  };
-
-  if (loading) return <Spinner />;
 
   const logoUrl = publicImageUrl(logoPath);
 
@@ -257,36 +212,16 @@ export function AdminSettingsPage() {
             <div className="mt-5 space-y-5">
               <Input
                 id="settings-email"
-                label="Owner Notification Email"
+                label="Contact Email"
                 type="email"
-                hint="Enquiry emails are sent to this address. Also used on the Contact page."
+                hint="Shown on the Contact page and in the footer for customers to email you directly."
                 value={form.contact_email}
                 onChange={(e) => setForm({ ...form, contact_email: e.target.value })}
               />
-              <div className="rounded-xl border border-teal-100 bg-teal-50/60 p-4">
-                <p className="text-sm font-medium text-teal-900">Test email delivery</p>
-                <p className="mt-1 text-xs text-teal-800">
-                  Sends a test email to confirm enquiry notifications reach your inbox. Requires the
-                  email provider key to be configured on the server.
-                </p>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                  <input
-                    type="email"
-                    value={testEmail}
-                    onChange={(e) => setTestEmail(e.target.value)}
-                    placeholder={form.contact_email || 'you@yourdomain.com'}
-                    aria-label="Test email recipient"
-                    className="flex-1 rounded-lg border border-teal-200 bg-white px-3 py-2 text-sm focus:border-teal-700 focus:outline-none"
-                  />
-                  <Button type="button" variant="secondary" size="sm" loading={testing} onClick={sendTestEmail}>
-                    <Send className="h-3.5 w-3.5" aria-hidden />
-                    Send Test
-                  </Button>
-                </div>
-              </div>
               <Input
                 id="settings-phone"
-                label="Phone Number"
+                label="WhatsApp Number"
+                hint="Used for the Enquire Now buttons across the site."
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
               />

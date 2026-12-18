@@ -4,13 +4,11 @@ import { ArrowLeft, MessageCircle, Package, CheckCircle2, XCircle } from 'lucide
 import { useProductBySlug, useRelatedProducts } from '@/hooks/useProducts';
 import { SmartProductImage } from '@/components/public/SmartProductImage';
 import { ProductCard } from '@/components/public/ProductCard';
-import { EnquiryForm } from '@/components/public/EnquiryForm';
-import { Modal } from '@/components/ui/Modal';
 import { Spinner } from '@/components/ui/Skeleton';
-import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { usePageTitle, usePageMeta } from '@/hooks/usePageMeta';
 import { formatPrice, AVAILABILITY_LABELS } from '@/lib/types';
+import { whatsappUrl, productEnquiryMessage, BUSINESS_WHATSAPP_DISPLAY } from '@/lib/whatsapp';
 import type { Specification } from '@/lib/types';
 
 const availabilityStyles: Record<string, string> = {
@@ -29,7 +27,6 @@ export function ProductDetailPage() {
   const { product, loading, notFound } = useProductBySlug(slug);
   const related = useRelatedProducts(product);
   const [selectedImage, setSelectedImage] = useState(0);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   usePageTitle(product ? product.name : loading ? 'Loading' : 'Product Not Found');
   usePageMeta(product?.short_description ?? undefined);
@@ -37,18 +34,9 @@ export function ProductDetailPage() {
   const images = useMemo(() => product?.product_images ?? [], [product]);
   const mainImage = images[selectedImage] ?? images[0] ?? null;
 
-  const message = useMemo(() => {
+  const waLink = useMemo(() => {
     if (!product) return '';
-    return `Hello,
-
-I am interested in the following product:
-
-Product: ${product.name}
-Product Code: ${product.sku || 'N/A'}
-
-Please share more details about this product, including its availability and pricing. You can reach me on my phone number below.
-
-Thank you.`;
+    return whatsappUrl(productEnquiryMessage(product.name, product.sku));
   }, [product]);
 
   if (loading) return <Spinner label="Loading product" className="min-h-[60vh]" />;
@@ -189,12 +177,17 @@ Thank you.`;
             )}
 
             <div className="mt-8 border-t border-stone-100 pt-8">
-              <Button size="lg" className="w-full sm:w-auto" onClick={() => setEnquiryOpen(true)}>
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-teal-700 px-7 py-3 text-base font-medium text-white shadow-sm transition hover:bg-teal-800 sm:w-auto"
+              >
                 <MessageCircle className="h-4 w-4" aria-hidden />
-                Enquire About This Product
-              </Button>
+                Enquire Now on WhatsApp
+              </a>
               <p className="mt-3 text-xs text-stone-400">
-                No account needed — tell us what you love and we will reply personally.
+                Opens WhatsApp with a message about this piece already drafted — just press send.
               </p>
             </div>
           </div>
@@ -213,14 +206,6 @@ Thank you.`;
           </section>
         )}
       </article>
-
-      <Modal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} title={`Enquire about ${product.name}`} size="lg">
-        <EnquiryForm
-          product={{ id: product.id, name: product.name, sku: product.sku }}
-          initialMessage={message}
-          onSuccess={() => setEnquiryOpen(false)}
-        />
-      </Modal>
     </>
   );
 }

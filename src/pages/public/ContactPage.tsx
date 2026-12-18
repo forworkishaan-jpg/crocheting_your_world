@@ -1,69 +1,25 @@
+import { Mail, MapPin, Clock, MessageCircle, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
-import { Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import { usePageTitle, usePageMeta } from '@/hooks/usePageMeta';
-import { Input, Textarea, FieldWrap } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
-import { supabase } from '@/lib/supabase';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { whatsappUrl } from '@/lib/whatsapp';
 
 export function ContactPage() {
   const { settings } = useSettings();
   usePageTitle('Contact');
   usePageMeta('Get in touch with Crochetting Your World. Ask about custom orders, availability or anything handmade.');
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [website, setWebsite] = useState('');
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [sendError, setSendError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSendError(null);
-    const errs: Record<string, string> = {};
-    if (!name.trim()) errs.name = 'Please enter your name.';
-    if (!email.trim() || !EMAIL_RE.test(email.trim())) errs.email = 'Please enter a valid email address.';
-    if (!message.trim()) errs.message = 'Please enter a message.';
-    setErrors(errs);
-    if (Object.keys(errs).length > 0) return;
-
-    setSubmitting(true);
+  const copyEmail = async () => {
+    if (!settings.contact_email) return;
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            message: message.trim(),
-            website,
-          }),
-        },
-      );
-      if (!response.ok) {
-        setSendError('Could not send your message. Please try again or email us directly.');
-        return;
-      }
-      const result: { ok?: boolean; error?: string } = await response.json().catch(() => ({}));
-      if (result.ok === false) {
-        setSendError(result.error || 'Could not send your message. Please try again or email us directly.');
-        return;
-      }
-      setSent(true);
+      await navigator.clipboard.writeText(settings.contact_email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setSendError('Network problem. Please check your connection and try again.');
-    } finally {
-      setSubmitting(false);
+      // clipboard unavailable; the mailto link still works
     }
   };
 
@@ -73,8 +29,8 @@ export function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <h1 className="font-serif text-4xl text-stone-900">Get in Touch</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-500">
-            Questions about a piece, a custom order, or anything else? Send a message — every note is
-            read by the maker and answered personally.
+            Questions about a piece, a custom order, or anything else? Reach out directly — every
+            note is read by the maker and answered personally.
           </p>
         </div>
       </section>
@@ -93,6 +49,24 @@ export function ContactPage() {
                     <p className="text-sm font-medium text-stone-900">Email</p>
                     <a href={`mailto:${settings.contact_email}`} className="text-sm text-stone-500 transition hover:text-teal-800">
                       {settings.contact_email}
+                    </a>
+                  </div>
+                </li>
+              )}
+              {settings.phone && (
+                <li className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                    <MessageCircle className="h-4.5 w-4.5" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-stone-900">WhatsApp</p>
+                    <a
+                      href={whatsappUrl('Hello! I have a question about your crochet pieces.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-stone-500 transition hover:text-teal-800"
+                    >
+                      {settings.phone}
                     </a>
                   </div>
                 </li>
@@ -118,86 +92,58 @@ export function ContactPage() {
                 </div>
               </li>
             </ul>
-            {!settings.contact_email && !settings.address && (
+            {!settings.contact_email && !settings.phone && !settings.address && (
               <p className="mt-6 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-4 text-sm text-stone-500">
-                Contact details are being updated. Please use the message form in the meantime.
+                Contact details are being updated. Please check back soon.
               </p>
             )}
           </div>
 
           <div className="lg:col-span-3">
-            {sent ? (
-              <div className="flex h-full items-center justify-center rounded-2xl border border-emerald-100 bg-emerald-50 p-10 text-center">
-                <div>
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden />
-                  <h2 className="mt-4 font-serif text-2xl text-emerald-900">Message sent</h2>
-                  <p className="mt-2 text-sm text-emerald-800">
-                    Thank you for reaching out. We will reply to {email} shortly.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-                <h2 className="font-serif text-2xl text-stone-900">Send a Message</h2>
-                <div className="mt-6 space-y-5">
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <Input
-                      id="contact-name"
-                      label="Your Name"
-                      required
-                      autoComplete="name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      error={errors.name}
-                    />
-                    <Input
-                      id="contact-email"
-                      label="Email Address"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      error={errors.email}
-                    />
+            <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm sm:p-12">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                <Mail className="h-6 w-6" aria-hidden />
+              </span>
+              <h2 className="mt-5 font-serif text-2xl text-stone-900">Send us an email</h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-500">
+                Write to us at the address below with your question or custom order idea, and we
+                will get back to you personally.
+              </p>
+              {settings.contact_email ? (
+                <>
+                  <a
+                    href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crochetting Your World website')}`}
+                    className="mt-6 break-all rounded-xl bg-stone-50 px-5 py-3 font-serif text-lg text-teal-800 transition hover:bg-teal-50"
+                  >
+                    {settings.contact_email}
+                  </a>
+                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <a
+                      href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crochetting Your World website')}`}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden />
+                      Open Email App
+                    </a>
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                    >
+                      {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+                      {copied ? 'Copied' : 'Copy Address'}
+                    </button>
                   </div>
-                  <Textarea
-                    id="contact-message"
-                    label="Message"
-                    rows={6}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    error={errors.message}
-                  />
-                  <div className="hidden" aria-hidden>
-                    <label htmlFor="contact-website">Website</label>
-                    <input
-                      id="contact-website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={website}
-                      onChange={(e) => setWebsite(e.target.value)}
-                    />
-                  </div>
-                  {sendError && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
-                      {sendError}
-                    </div>
-                  )}
-                  <Button type="submit" loading={submitting}>
-                    <Send className="h-4 w-4" aria-hidden />
-                    Send Message
-                  </Button>
-                </div>
-              </form>
-            )}
+                </>
+              ) : (
+                <p className="mt-6 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-4 text-sm text-stone-500">
+                  The email address is being updated. Please check back soon.
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>
     </>
   );
 }
-
-// keep supabase import used for tree-shaking clarity in dev
-void supabase;
