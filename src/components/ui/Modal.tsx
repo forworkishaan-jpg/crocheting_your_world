@@ -13,6 +13,10 @@ interface ModalProps {
 
 export function Modal({ open, onClose, title, children, size = 'md' }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  // Parents often pass a new onClose each render; keeping it in a ref stops the
+  // focus/setup effect from re-running (and stealing focus) on every keystroke.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -20,7 +24,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
     document.body.style.overflow = 'hidden';
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
       if (e.key === 'Tab' && panelRef.current) {
         const focusables = panelRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
@@ -49,7 +53,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
       window.clearTimeout(timer);
       previouslyFocused?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
