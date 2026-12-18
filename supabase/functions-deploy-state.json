@@ -1,5 +1,5 @@
 {
-  "projectId": "73732125",
+  "projectId": "73766816",
   "functions": {
     "auth-check": {
       "hasChanged": false,
@@ -12,6 +12,10 @@
     "send-test-email": {
       "hasChanged": false,
       "hash": "2ac6d6252a2afedef873a45c065400a3bc814b8f7e2fc61d45b9d79bee580d50"
+    },
+    "send-contact-email": {
+      "hasChanged": false,
+      "hash": "5277e6242531011fb3b6c16c3913474fd72675cb276f46796c354c51c435349e"
     }
   }
 }

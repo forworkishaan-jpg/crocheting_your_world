@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import { usePageTitle, usePageMeta } from '@/hooks/usePageMeta';
 import { Input, Textarea, FieldWrap } from '@/components/ui/Field';
@@ -35,7 +35,7 @@ export function ContactPage() {
     setSubmitting(true);
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-enquiry-email`,
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`,
         {
           method: 'POST',
           headers: {
@@ -43,8 +43,8 @@ export function ContactPage() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            customer_name: name.trim(),
-            customer_email: email.trim(),
+            name: name.trim(),
+            email: email.trim(),
             message: message.trim(),
             website,
           }),
@@ -52,6 +52,11 @@ export function ContactPage() {
       );
       if (!response.ok) {
         setSendError('Could not send your message. Please try again or email us directly.');
+        return;
+      }
+      const result: { ok?: boolean; error?: string } = await response.json().catch(() => ({}));
+      if (result.ok === false) {
+        setSendError(result.error || 'Could not send your message. Please try again or email us directly.');
         return;
       }
       setSent(true);
@@ -92,19 +97,6 @@ export function ContactPage() {
                   </div>
                 </li>
               )}
-              {settings.phone && (
-                <li className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
-                    <Phone className="h-4.5 w-4.5" aria-hidden />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium text-stone-900">Phone</p>
-                    <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="text-sm text-stone-500 transition hover:text-teal-800">
-                      {settings.phone}
-                    </a>
-                  </div>
-                </li>
-              )}
               {settings.address && (
                 <li className="flex items-start gap-4">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
@@ -126,7 +118,7 @@ export function ContactPage() {
                 </div>
               </li>
             </ul>
-            {!settings.contact_email && !settings.phone && !settings.address && (
+            {!settings.contact_email && !settings.address && (
               <p className="mt-6 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-4 text-sm text-stone-500">
                 Contact details are being updated. Please use the message form in the meantime.
               </p>
