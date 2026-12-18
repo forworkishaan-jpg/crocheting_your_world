@@ -68,11 +68,11 @@ export function ProductDetailPage() {
 
   return (
     <>
-      <nav className="border-b border-stone-100 bg-stone-50/60" aria-label="Breadcrumb">
+      <nav className="border-b border-stone-100 bg-cream-100/60" aria-label="Breadcrumb">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <Link
             to="/catalog"
-            className="inline-flex items-center gap-1.5 text-sm text-stone-500 transition hover:text-teal-800"
+            className="link-underline pb-0.5 inline-flex items-center gap-1.5 text-sm text-stone-500 transition hover:text-pine-800"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             Back to collection
@@ -83,7 +83,7 @@ export function ProductDetailPage() {
       <article className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+            <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
               <SmartProductImage
                 key={mainImage?.id ?? 'none'}
                 storagePath={mainImage?.storage_path ?? null}
@@ -123,12 +123,12 @@ export function ProductDetailPage() {
             {product.categories && (
               <Link
                 to={`/catalog?category=${product.categories.slug}`}
-                className="text-xs font-medium uppercase tracking-wider text-teal-800 transition hover:text-teal-900"
+                className="text-xs font-medium uppercase tracking-[0.14em] text-pine-800 transition hover:text-pine-900"
               >
                 {product.categories.name}
               </Link>
             )}
-            <h1 className="mt-2 font-serif text-3xl leading-tight text-stone-900 sm:text-4xl">{product.name}</h1>
+            <h1 className="mt-2 text-balance font-serif text-3xl font-light leading-tight tracking-tightest text-stone-900 sm:text-4xl lg:text-5xl">{product.name}</h1>
 
             {product.sku && (
               <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-stone-500">
@@ -138,14 +138,14 @@ export function ProductDetailPage() {
             )}
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="font-serif text-2xl text-stone-900">
+              <span className="font-serif text-2xl font-light text-stone-900">
                 {formatPrice(product.price, product.show_price)}
               </span>
               {availabilityPill}
             </div>
 
             {product.short_description && (
-              <p className="mt-5 border-l-2 border-teal-600 pl-4 text-base italic leading-relaxed text-stone-600">
+              <p className="mt-5 border-l-2 border-pine-700 pl-4 font-serif text-base italic leading-relaxed text-stone-600">
                 {product.short_description}
               </p>
             )}
@@ -181,7 +181,7 @@ export function ProductDetailPage() {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-teal-700 px-7 py-3 text-base font-medium text-white shadow-sm transition hover:bg-teal-800 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-pine-800 px-7 py-3.5 text-base font-medium text-cream-50 shadow-sm transition-all duration-300 hover:bg-pine-900 hover:shadow-[0_12px_32px_rgba(15,76,67,0.3)] sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 Enquire Now on WhatsApp
@@ -195,7 +195,7 @@ export function ProductDetailPage() {
 
         {related.length > 0 && (
           <section className="mt-20" aria-labelledby="related-heading">
-            <h2 id="related-heading" className="font-serif text-2xl text-stone-900">
+            <h2 id="related-heading" className="font-serif text-2xl font-light tracking-tight text-stone-900 sm:text-3xl">
               You May Also Like
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

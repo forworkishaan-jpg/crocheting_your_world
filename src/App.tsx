@@ -18,7 +18,7 @@ import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 
 function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-cream-50">
       <PublicHeader />
       <main className="flex-1">
         <Outlet />

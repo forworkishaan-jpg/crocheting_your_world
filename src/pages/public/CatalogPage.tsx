@@ -76,12 +76,12 @@ export function CatalogPage() {
 
   return (
     <>
-      <section className="border-b border-stone-100 bg-stone-50/60">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl text-stone-900">
+      <section className="border-b border-stone-100 bg-cream-100/60">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <h1 className="text-balance font-serif text-4xl font-light tracking-tightest text-stone-900 sm:text-5xl">
             {activeCategory ? activeCategory.name : 'The Collection'}
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-500">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-500">
             {activeCategory?.description ||
               'Every piece is handmade in our studio. Browse the collection, find something you love, and enquire — we reply personally to every message.'}
           </p>
@@ -105,7 +105,7 @@ export function CatalogPage() {
             <button
               onClick={() => setShowFilters((v) => !v)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition lg:hidden ${
-                showFilters ? 'border-teal-700 bg-teal-50 text-teal-900' : 'border-stone-300 bg-white text-stone-700'
+                showFilters ? 'border-pine-700 bg-pine-50 text-pine-900' : 'border-stone-300 bg-white text-stone-700'
               }`}
               aria-expanded={showFilters}
             >
@@ -117,7 +117,7 @@ export function CatalogPage() {
               id="sort"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="rounded-full border border-stone-300 bg-white py-2.5 pl-4 pr-8 text-sm text-stone-700 transition focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-600/25"
+              className="rounded-full border border-stone-300 bg-white py-2.5 pl-4 pr-8 text-sm text-stone-700 transition focus:border-pine-700 focus:outline-none focus:ring-2 focus:ring-pine-600/25"
             >
               {Object.entries(sortLabels).map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
@@ -131,7 +131,7 @@ export function CatalogPage() {
             onClick={() => setCategoryParam('')}
             className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
               !selectedCategory
-                ? 'bg-stone-900 text-white'
+                ? 'bg-pine-800 text-cream-50'
                 : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
             }`}
           >
@@ -143,7 +143,7 @@ export function CatalogPage() {
               onClick={() => setCategoryParam(category.slug)}
               className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
                 selectedCategory === category.slug
-                  ? 'bg-stone-900 text-white'
+                  ? 'bg-pine-800 text-cream-50'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
               }`}
             >

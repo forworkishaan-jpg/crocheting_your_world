@@ -1,40 +1,43 @@
 import { Link } from 'react-router-dom';
-import { HeartHandshake } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { RevealGroup } from './RevealGroup';
+
+const STORY_IMAGE =
+  'https://images.pexels.com/photos/10474396/pexels-photo-10474396.jpeg?auto=compress&cs=tinysrgb&w=1260&h=1500&dpr=2';
 
 export function BusinessIntro() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="about-teaser">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div className="relative">
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28" aria-labelledby="about-teaser">
+      <RevealGroup className="grid items-center gap-14 lg:grid-cols-2">
+        <div className="reveal relative">
           <div className="grid grid-cols-2 gap-4">
-            {[
-              'from-teal-100 to-teal-50',
-              'from-amber-100 to-amber-50',
-              'from-rose-100 to-rose-50',
-              'from-stone-100 to-stone-50',
-            ].map((grad, i) => (
-              <div
-                key={i}
-                className={`aspect-square rounded-2xl bg-gradient-to-br ${grad} ${
-                  i % 2 === 1 ? 'translate-y-6' : ''
-                } flex items-center justify-center`}
-              >
-                <span className="font-serif text-4xl text-teal-900/20">
-                  {['❋', '✿', '❀', '✾'][i]}
-                </span>
-              </div>
-            ))}
+            <img
+              src="https://images.pexels.com/photos/7585574/pexels-photo-7585574.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&dpr=2"
+              alt="Finished crochet piece held in maker's hands"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full rounded-2xl object-cover shadow-[0_20px_48px_rgba(6,38,32,0.14)]"
+            />
+            <img
+              src="https://images.pexels.com/photos/3945632/pexels-photo-3945632.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&dpr=2"
+              alt="Close-up of hands crocheting with a hook and soft yarn"
+              loading="lazy"
+              decoding="async"
+              className="mt-10 aspect-[4/5] w-full rounded-2xl object-cover shadow-[0_20px_48px_rgba(6,38,32,0.14)]"
+            />
           </div>
+          <div
+            className="pointer-events-none absolute -bottom-8 left-1/2 -z-10 h-40 w-3/4 rounded-full bg-pine-100/70 blur-3xl"
+            aria-hidden
+          />
         </div>
-        <div>
-          <p className="inline-flex items-center gap-1.5 text-sm font-medium uppercase tracking-wider text-teal-800">
-            <HeartHandshake className="h-4 w-4" aria-hidden />
-            Our Story
-          </p>
-          <h2 id="about-teaser" className="mt-3 font-serif text-3xl leading-snug text-stone-900 sm:text-4xl">
+
+        <div className="reveal" style={{ transitionDelay: '120ms' }}>
+          <p className="text-sm font-medium uppercase tracking-[0.14em] text-pine-700">Our Story</p>
+          <h2 id="about-teaser" className="mt-3 text-balance font-serif text-3xl font-light leading-[1.15] tracking-tight text-stone-900 sm:text-4xl lg:text-[2.75rem]">
             Every piece begins with a single stitch
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-stone-600">
+          <p className="mt-6 text-base leading-relaxed text-stone-600">
             Crocheting Your World is a small studio built on a simple love of making. Each blanket,
             amigurumi friend and wearable piece is crocheted by hand — no machines, no shortcuts —
             using premium yarns chosen to last and soften with age.
@@ -45,13 +48,13 @@ export function BusinessIntro() {
           </p>
           <Link
             to="/about"
-            className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-teal-800 transition hover:gap-3"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-pine-800"
           >
-            Read more about us
-            <span aria-hidden>→</span>
+            <span className="link-underline pb-0.5">Read more about us</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
-      </div>
+      </RevealGroup>
     </section>
   );
 }
