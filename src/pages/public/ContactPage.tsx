@@ -25,9 +25,9 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="border-b border-stone-100 bg-stone-50/60">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl text-stone-900">Get in Touch</h1>
+      <section className="border-b border-stone-100 bg-cream-100/60">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <h1 className="text-balance font-serif text-4xl font-light tracking-tightest text-stone-900 sm:text-5xl">Get in Touch</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-500">
             Questions about a piece, a custom order, or anything else? Reach out directly — every
             note is read by the maker and answered personally.
@@ -42,12 +42,12 @@ export function ContactPage() {
             <ul className="mt-6 space-y-5">
               {settings.contact_email && (
                 <li className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pine-800/5 text-pine-800">
                     <Mail className="h-4.5 w-4.5" aria-hidden />
                   </span>
                   <div>
                     <p className="text-sm font-medium text-stone-900">Email</p>
-                    <a href={`mailto:${settings.contact_email}`} className="text-sm text-stone-500 transition hover:text-teal-800">
+                    <a href={`mailto:${settings.contact_email}`} className="transition hover:text-pine-800">
                       {settings.contact_email}
                     </a>
                   </div>
@@ -55,7 +55,7 @@ export function ContactPage() {
               )}
               {settings.phone && (
                 <li className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pine-800/5 text-pine-800">
                     <MessageCircle className="h-4.5 w-4.5" aria-hidden />
                   </span>
                   <div>
@@ -64,7 +64,7 @@ export function ContactPage() {
                       href={whatsappUrl('Hello! I have a question about your crochet pieces.')}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-stone-500 transition hover:text-teal-800"
+                      className="text-sm text-stone-500 transition hover:text-pine-800"
                     >
                       {settings.phone}
                     </a>
@@ -73,7 +73,7 @@ export function ContactPage() {
               )}
               {settings.address && (
                 <li className="flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pine-800/5 text-pine-800">
                     <MapPin className="h-4.5 w-4.5" aria-hidden />
                   </span>
                   <div>
@@ -83,7 +83,7 @@ export function ContactPage() {
                 </li>
               )}
               <li className="flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pine-800/5 text-pine-800">
                   <Clock className="h-4.5 w-4.5" aria-hidden />
                 </span>
                 <div>
@@ -101,7 +101,7 @@ export function ContactPage() {
 
           <div className="lg:col-span-3">
             <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm sm:p-12">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-800/5 text-teal-800">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-pine-800/5 text-pine-800">
                 <Mail className="h-6 w-6" aria-hidden />
               </span>
               <h2 className="mt-5 font-serif text-2xl text-stone-900">Send us an email</h2>
@@ -113,14 +113,14 @@ export function ContactPage() {
                 <>
                   <a
                     href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crocheting Your World website')}`}
-                    className="mt-6 break-all rounded-xl bg-stone-50 px-5 py-3 font-serif text-lg text-teal-800 transition hover:bg-teal-50"
+                    className="mt-6 break-all rounded-xl bg-cream-100 px-5 py-3 font-serif text-lg text-pine-800 transition hover:bg-pine-50"
                   >
                     {settings.contact_email}
                   </a>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <a
                       href={`mailto:${settings.contact_email}?subject=${encodeURIComponent('Enquiry from Crocheting Your World website')}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-pine-800 px-5 py-2.5 text-sm font-medium text-cream-50 shadow-sm transition-all duration-300 hover:bg-pine-900 hover:shadow-[0_10px_28px_rgba(15,76,67,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-700 focus-visible:ring-offset-2"
                     >
                       <Mail className="h-4 w-4" aria-hidden />
                       Open Email App
@@ -128,7 +128,7 @@ export function ContactPage() {
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
                     >
                       {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
                       {copied ? 'Copied' : 'Copy Address'}

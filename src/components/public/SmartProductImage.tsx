@@ -20,7 +20,7 @@ export function SmartProductImage({ storagePath, altText, productName, className
 
   if (!url || failed) {
     return (
-      <div className={`flex items-center justify-center bg-gradient-to-br from-stone-100 via-stone-50 to-teal-50/40 ${className}`}>
+      <div className={`flex items-center justify-center bg-gradient-to-br from-stone-100 via-stone-50 to-pine-50/40 ${className}`}>
         <div className="flex flex-col items-center gap-2 text-stone-300">
           <ShoppingBag className="h-10 w-10" strokeWidth={1.2} aria-hidden />
           <span className="text-xs font-medium text-stone-400">{productName}</span>

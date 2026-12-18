@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Facebook, Mail, Phone, MapPin, ShoppingBag } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import type { SocialLinks } from '@/lib/types';
 
@@ -7,14 +7,9 @@ const socialIcons: Record<keyof SocialLinks, typeof Instagram> = {
   instagram: Instagram,
   facebook: Facebook,
   pinterest: Instagram,
-  etsy: ShoppingBagIcon,
-  tiktok: ShoppingBagIcon,
+  etsy: ShoppingBag,
+  tiktok: ShoppingBag,
 };
-
-function ShoppingBagIcon(props: React.SVGProps<SVGSVGElement>) {
-  // lucide is tree-shaken per-icon; reuse Mail glyph shape closest to a storefront tag
-  return <Mail {...props} />;
-}
 
 const socialLabels: Record<keyof SocialLinks, string> = {
   instagram: 'Instagram',

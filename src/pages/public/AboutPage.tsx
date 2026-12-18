@@ -28,13 +28,13 @@ export function AboutPage() {
 
   return (
     <>
-      <section className="border-b border-stone-100 bg-stone-50/60">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="inline-flex items-center gap-1.5 text-sm font-medium uppercase tracking-wider text-teal-800">
+      <section className="border-b border-stone-100 bg-cream-100/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <p className="inline-flex items-center gap-1.5 text-sm font-medium uppercase tracking-[0.14em] text-pine-700">
             <Scissors className="h-4 w-4" aria-hidden />
             Our Story
           </p>
-          <h1 className="mt-3 max-w-2xl font-serif text-4xl leading-tight text-stone-900 sm:text-5xl">
+          <h1 className="mt-4 max-w-2xl text-balance font-serif text-4xl font-light leading-[1.1] tracking-tightest text-stone-900 sm:text-5xl">
             A small studio with a slow, careful craft
           </h1>
         </div>
@@ -68,7 +68,7 @@ export function AboutPage() {
 
         <div className="mt-14 grid gap-8 sm:grid-cols-2">
           {values.map((value) => (
-            <div key={value.title} className="rounded-2xl border border-stone-200 bg-white p-6">
+            <div key={value.title} className="rounded-2xl border border-stone-200 bg-white/70 p-6 transition-colors duration-300 hover:border-pine-200">
               <h2 className="font-serif text-lg text-stone-900">{value.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-stone-500">{value.body}</p>
             </div>

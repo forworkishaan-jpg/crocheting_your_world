@@ -101,7 +101,7 @@ export function ProductDetailPage() {
                     onClick={() => setSelectedImage(index)}
                     className={`aspect-square overflow-hidden rounded-lg border-2 transition ${
                       index === selectedImage
-                        ? 'border-teal-700 ring-2 ring-teal-700/25'
+                        ? 'border-pine-700 ring-2 ring-pine-700/25'
                         : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                     aria-label={`View image ${index + 1} of ${images.length}`}

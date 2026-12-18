@@ -98,7 +98,7 @@ export function CatalogPage() {
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search products by name…"
               aria-label="Search products by name"
-              className="w-full rounded-full border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-600/25"
+              className="w-full rounded-full border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-pine-700 focus:outline-none focus:ring-2 focus:ring-pine-600/25"
             />
           </div>
           <div className="flex items-center gap-3">
